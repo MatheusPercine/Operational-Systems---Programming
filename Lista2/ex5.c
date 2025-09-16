@@ -33,7 +33,7 @@ int main(int argc, char *argv[]){
     
     while((entry = readdir(directory)) != NULL) { //enquanto cada item (arquivo, pasta) do diretorio for diferente de NULL
         if(strcmp(entry->d_name, ".") != 0 && strcmp(entry -> d_name, "..") != 0){ 
-            //verifica se um item do diretorio é . oou .., e se o diretorio n tiver vazio entrará no if
+            //verifica se um item do diretorio é . ou .., e se o diretorio n tiver vazio entrará no if
             is_empty = 0;
             break;
         }
