@@ -21,7 +21,7 @@ int main(int argc, char *argv[]){
     strncpy(path, argv[1], PATH_MAX); //copia para path o argv[1] com limite de tamanho PATH_MAX
     path[PATH_MAX - 1] = '\0';
 
-    char *p = path; //cria um ponteiro que aponta pro inicio de path
+    char *p = path; //ponteiro para percorrer o caminho, caractere por caractere
     char subpath[PATH_MAX] = "";
 
     while(*p){

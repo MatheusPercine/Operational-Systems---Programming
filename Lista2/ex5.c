@@ -30,8 +30,10 @@ int main(int argc, char *argv[]){
     struct dirent *entry;
     int is_empty = 1;
 
-    while((entry = readdir(directory)) != NULL) {
-        if(strcmp(entry->d_name, ".") != 0 && strcmp(entry -> d_name, "..") != 0){
+    
+    while((entry = readdir(directory)) != NULL) { //enquanto cada item (arquivo, pasta) do diretorio for diferente de NULL
+        if(strcmp(entry->d_name, ".") != 0 && strcmp(entry -> d_name, "..") != 0){ 
+            //verifica se um item do diretorio é . oou .., e se o diretorio n tiver vazio entrará no if
             is_empty = 0;
             break;
         }
@@ -39,7 +41,7 @@ int main(int argc, char *argv[]){
 
     closedir(directory);
 
-    if(is_empty == -1){
+    if(is_empty == 0){
         printf("Diretorio %s nao esta vazio e nao sera removido\n", directory_name);
         return 1;
     }

@@ -17,11 +17,11 @@ int main(int argc, char *argv[]){
     const char *base_path = "/tmp";
 
     //obter data atual
-    time_t t = time(NULL);
-    struct tm *tm_info = localtime(&t);
+    time_t t = time(NULL); //tempo atual em segundos
+    struct tm *tm_info = localtime(&t); //localtime converte o tempo para uma estrutura de data
 
     char date_str[11];
-    strftime(date_str, sizeof(date_str), "%Y-%m-%d", tm_info);
+    strftime(date_str, sizeof(date_str), "%Y-%m-%d", tm_info); //converte data para string legivel e guarda em date_str
 
     // construir caminho completo
     char full_path[PATH_MAX];

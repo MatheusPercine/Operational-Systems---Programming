@@ -35,8 +35,9 @@ void list_dirs_recursive(const char *path, int depth) {
     struct dirent *entry;
     while ((entry = readdir(dir)) != NULL) {
         if (strcmp(entry->d_name, ".") != 0 && strcmp(entry->d_name, "..") != 0) {
-            struct stat st;
-            if (stat(entry->d_name, &st) == 0 && S_ISDIR(st.st_mode)) {
+            struct stat st; //guarda infos do diretório.
+            if (stat(entry->d_name, &st) == 0 && S_ISDIR(st.st_mode)) { 
+                // tenta preencher st com dados de entry->d_name e verificar se verifica se o item é um diretório
                 for (int i = 0; i < depth; i++) printf("  ");
                 printf("%s\n", entry->d_name);
                 // chama recursivamente
